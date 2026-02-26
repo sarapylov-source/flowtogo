@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLOW TO GO — Pitch Deck</title>
+    <title>FLOW TO GO — Pitch Deck v3</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -49,41 +49,50 @@
         h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; line-height: 1.2; color: var(--deep-green); margin-bottom: 2rem; }
         h3 { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--coral); margin-bottom: 1rem; }
         p { font-size: 1.1rem; line-height: 1.8; color: var(--black); opacity: 0.8; }
-        .large-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 400; line-height: 1.4; color: var(--deep-green); }
-        .stat-number { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 6vw, 5rem); font-weight: 700; color: var(--coral); line-height: 1; }
 
-        /* Slide 1: Title */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* Title */
         .slide-title { background: linear-gradient(135deg, var(--off-white) 0%, var(--soft-pink) 50%, var(--off-white) 100%); text-align: center; }
         .slide-title h1 { margin-bottom: 1.5rem; animation: fadeInUp 1s ease-out; }
-        .slide-title .tagline { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-style: italic; color: var(--deep-green); opacity: 0.8; animation: fadeInUp 1s ease-out 0.3s both; }
-        .slide-title .date { margin-top: 3rem; font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.5; animation: fadeInUp 1s ease-out 0.6s both; }
+        .slide-title .tagline { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-style: italic; color: var(--deep-green); opacity: 0.8; }
+        .slide-title .subtitle { margin-top: 1rem; font-size: 1rem; color: var(--coral); font-weight: 600; letter-spacing: 0.1em; }
+        .slide-title .date { margin-top: 3rem; font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.5; }
         .title-flower { position: absolute; font-size: 12rem; opacity: 0.08; animation: float 6s ease-in-out infinite; }
         .title-flower.left { left: 5%; top: 20%; }
         .title-flower.right { right: 5%; bottom: 20%; animation-delay: -3s; }
 
-        /* Slide 2: Paradox */
+        /* Paradox */
         .slide-paradox { background: var(--white); }
         .paradox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
         .industry-bars { display: flex; flex-direction: column; gap: 1.2rem; }
         .industry-bar { display: flex; align-items: center; gap: 1rem; }
         .industry-bar .label { width: 130px; font-size: 0.9rem; font-weight: 500; }
-        .industry-bar .bar { height: 36px; background: var(--sage); border-radius: 0 18px 18px 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 1rem; color: white; font-weight: 600; font-size: 0.8rem; transition: width 1s ease-out; }
+        .industry-bar .bar { height: 36px; background: var(--sage); border-radius: 0 18px 18px 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 1rem; color: white; font-weight: 600; font-size: 0.8rem; }
         .industry-bar.flowers .bar { background: var(--coral); width: 70px !important; }
         .why-text { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700; color: var(--coral); margin-top: 2rem; }
         .market-growth { margin-top: 2rem; padding: 1.5rem; background: var(--off-white); border-radius: 8px; }
         .market-growth .current { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--deep-green); }
         .market-growth .forecast { font-size: 0.9rem; color: var(--coral); margin-top: 0.5rem; }
 
-        /* Slide 3: Problem */
+        /* Problem combined */
         .slide-problem { background: var(--deep-green); color: var(--white); }
         .slide-problem h2, .slide-problem h3 { color: var(--white); }
         .slide-problem h3 { color: var(--gold); }
-        .problem-list { list-style: none; margin-top: 2rem; }
-        .problem-list li { font-size: 1.15rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.85); }
-        .problem-list li::before { content: '×'; color: var(--coral); font-size: 1.5rem; font-weight: 700; }
-        .flowwow-quote { margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.05); border-left: 4px solid var(--coral); font-style: italic; font-size: 1.1rem; color: rgba(255,255,255,0.7); }
+        .problem-stat { text-align: center; margin: 1.5rem 0; }
+        .problem-stat .big-num { font-family: 'Cormorant Garamond', serif; font-size: 6rem; font-weight: 700; color: var(--coral); line-height: 1; }
+        .problem-stat .big-label { font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-top: 0.5rem; }
+        .problem-context { display: flex; justify-content: center; gap: 3rem; margin: 1.5rem 0; flex-wrap: wrap; }
+        .problem-context-item { text-align: center; }
+        .problem-context-item .num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold); }
+        .problem-context-item .label { font-size: 0.85rem; opacity: 0.7; }
+        .problem-reasons { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap; }
+        .problem-reason { background: rgba(255,255,255,0.05); padding: 1rem 1.5rem; border-radius: 8px; text-align: center; max-width: 180px; }
+        .problem-reason-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .problem-reason-text { font-size: 0.85rem; opacity: 0.9; }
 
-        /* Slide 4: Insight */
+        /* Insight */
         .slide-insight { background: var(--off-white); }
         .insight-timeline { display: flex; align-items: center; justify-content: center; gap: 4rem; margin-top: 3rem; flex-wrap: wrap; }
         .timeline-point { text-align: center; max-width: 300px; }
@@ -92,7 +101,7 @@
         .timeline-arrow { font-size: 3rem; color: var(--coral); }
         .insight-conclusion { text-align: center; margin-top: 4rem; padding: 2rem; background: var(--deep-green); color: var(--white); font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
 
-        /* Slide 5: Solution */
+        /* Solution */
         .slide-solution { background: var(--white); }
         .solution-flow { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 3rem; flex-wrap: wrap; }
         .flow-box { background: var(--off-white); padding: 1.5rem; border-radius: 8px; text-align: center; min-width: 160px; border: 2px solid transparent; transition: all 0.3s ease; }
@@ -108,17 +117,17 @@
         .compare-num.coral { color: var(--coral); }
         .efficiency-multiplier { margin-top: 2rem; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--coral); font-weight: 600; }
 
-        /* Slide 6: Product */
+        /* Product */
         .slide-product { background: linear-gradient(180deg, var(--soft-pink) 0%, var(--off-white) 100%); }
         .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
         .product-visual { display: flex; align-items: center; justify-content: center; }
-        .product-image { max-width: 100%; max-height: 450px; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+        .product-image { max-width: 100%; max-height: 450px; border-radius: 12px; }
         .product-features { list-style: none; }
         .product-features li { padding: 0.9rem 0; border-bottom: 1px solid rgba(0,0,0,0.1); display: flex; align-items: flex-start; gap: 1rem; font-size: 1rem; }
         .product-features li::before { content: '✓'; color: var(--coral); font-weight: 700; }
         .patent-badge { display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.5rem; background: var(--deep-green); color: var(--white); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; }
 
-        /* Slide 7: Channels */
+        /* Channels */
         .slide-channels { background: var(--white); }
         .channels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
         .channel-card { background: var(--off-white); padding: 2rem; border-radius: 8px; position: relative; overflow: hidden; transition: all 0.3s ease; }
@@ -133,210 +142,152 @@
         .channel-desc { font-size: 0.9rem; opacity: 0.8; line-height: 1.5; }
         .blue-ocean-tag { display: inline-block; margin-top: 1rem; padding: 0.4rem 0.8rem; background: linear-gradient(135deg, #4A90A4 0%, #2E6B7F 100%); color: white; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 
-        /* Slide 8: Bot */
-        .slide-bot { background: var(--deep-green); color: var(--white); }
-        .slide-bot h2, .slide-bot h3 { color: var(--white); }
-        .slide-bot h3 { color: var(--gold); }
-        .bot-demo { display: flex; align-items: center; justify-content: center; gap: 4rem; margin-top: 2.5rem; flex-wrap: wrap; }
-        .phone-mockup { width: 280px; height: 520px; background: #1C1C1E; border-radius: 36px; padding: 12px; box-shadow: 0 25px 50px rgba(0,0,0,0.4); }
-        .phone-screen { width: 100%; height: 100%; background: #FFFFFF; border-radius: 26px; overflow: hidden; }
-        .telegram-header { background: #54A3D8; color: white; padding: 0.9rem; display: flex; align-items: center; gap: 0.6rem; }
-        .telegram-avatar { width: 36px; height: 36px; background: var(--coral); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
-        .telegram-name { font-weight: 600; font-size: 0.9rem; }
-        .telegram-status { font-size: 0.7rem; opacity: 0.8; }
-        .telegram-chat { padding: 0.8rem; background: #E5DDD5; height: calc(100% - 70px); overflow: hidden; }
-        .chat-bubble { background: white; padding: 0.8rem; border-radius: 8px 8px 8px 0; max-width: 95%; box-shadow: 0 1px 2px rgba(0,0,0,0.1); font-size: 0.75rem; color: #333; }
-        .chat-bubble .brand-name { color: var(--coral); font-weight: 600; font-size: 0.95rem; display: block; margin: 0.3rem 0; }
-        .chat-image { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; margin: 0.5rem 0; }
-        .chat-button { display: block; background: #54A3D8; color: white; text-align: center; padding: 0.5rem; border-radius: 6px; margin-top: 0.6rem; font-size: 0.75rem; font-weight: 500; }
-        .bot-features { list-style: none; }
-        .bot-features li { padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 1rem; font-size: 1rem; }
-        .bot-features li::before { content: '→'; color: var(--gold); font-weight: 700; }
+        /* SKU */
+        .slide-sku { background: var(--off-white); }
+        .sku-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+        .sku-table th, .sku-table td { padding: 1.2rem; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .sku-table th { font-weight: 600; color: var(--deep-green); }
+        .sku-table th:first-child { text-align: left; }
+        .sku-table td:first-child { text-align: left; font-weight: 500; }
+        .sku-table .size-header { background: var(--deep-green); color: white; }
+        .sku-table .price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--coral); }
+        .sku-note { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.7; }
 
-        /* Slide 9: Personal Sales */
-        .slide-personal { background: var(--off-white); }
-        .rates-table { width: 100%; max-width: 550px; margin: 2.5rem auto; border-collapse: collapse; }
-        .rates-table th, .rates-table td { padding: 1.2rem 1.5rem; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.1); }
-        .rates-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--deep-green); opacity: 0.7; }
-        .rates-table td { font-size: 1rem; }
-        .rates-table .rate { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--coral); }
-        .rates-table tr:last-child td { background: var(--deep-green); color: var(--white); }
-        .rates-table tr:last-child .rate { color: var(--gold); }
-        .example-box { background: var(--white); padding: 1.5rem; border-radius: 8px; max-width: 400px; margin: 1.5rem auto 0; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.05); }
-        .example-box .calc { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--deep-green); }
-        .example-box .result { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: var(--coral); margin-top: 0.5rem; }
+        /* Hybrid */
+        .slide-hybrid { background: var(--white); }
+        .hybrid-diagram { display: flex; justify-content: center; align-items: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+        .hybrid-center { background: var(--deep-green); color: white; padding: 2rem 3rem; border-radius: 50%; text-align: center; min-width: 200px; }
+        .hybrid-center .title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; }
+        .hybrid-center .count { font-size: 3rem; font-weight: 700; color: var(--coral); }
+        .hybrid-arrows { display: flex; flex-direction: column; gap: 1rem; }
+        .hybrid-arrow { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; background: var(--off-white); border-radius: 8px; }
+        .hybrid-arrow-icon { font-size: 2rem; }
+        .hybrid-arrow-text { font-size: 0.95rem; }
+        .hybrid-partners { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 400px; }
+        .hybrid-partner { background: var(--soft-pink); padding: 1.5rem; border-radius: 8px; text-align: center; }
+        .hybrid-partner .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .hybrid-partner .title { font-weight: 600; font-size: 0.9rem; }
+        .hybrid-partner .desc { font-size: 0.8rem; opacity: 0.7; margin-top: 0.3rem; }
 
-        /* Slide 10: MLM */
-        .slide-mlm { background: var(--white); }
-        .mlm-visual { display: flex; justify-content: center; margin-top: 2.5rem; }
-        .pyramid { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-        .pyramid-level { display: flex; align-items: center; gap: 1.5rem; padding: 1.2rem 2.5rem; background: var(--off-white); border-radius: 8px; transition: all 0.3s ease; }
-        .pyramid-level:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
-        .pyramid-level.level-1 { background: var(--deep-green); color: var(--white); }
-        .pyramid-level.level-2 { width: 110%; background: var(--sage); }
-        .pyramid-level.level-3 { width: 120%; background: var(--soft-pink); }
-        .level-percent { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; }
-        .level-1 .level-percent { color: var(--gold); }
-        .level-2 .level-percent { color: var(--deep-green); }
-        .level-3 .level-percent { color: var(--coral); }
-        .level-info { text-align: left; }
-        .level-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
-        .level-condition { font-size: 0.8rem; opacity: 0.8; }
-        .mlm-rule { text-align: center; margin-top: 2.5rem; padding: 1.2rem; background: var(--coral); color: var(--white); font-weight: 500; font-size: 0.95rem; }
+        /* Revenue */
+        .slide-revenue { background: var(--off-white); }
+        .revenue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .revenue-card { background: var(--white); padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .revenue-card:hover { transform: translateY(-5px); }
+        .revenue-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+        .revenue-card.main::before { background: var(--coral); }
+        .revenue-card.franchise::before { background: var(--gold); }
+        .revenue-card.boxes::before { background: var(--deep-green); }
+        .revenue-card.platform::before { background: var(--sage); }
+        .revenue-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .revenue-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--deep-green); }
+        .revenue-desc { font-size: 0.85rem; opacity: 0.7; margin-bottom: 1rem; }
+        .revenue-margin { font-size: 1.5rem; font-weight: 700; color: var(--coral); }
 
-        /* Slide 11: Example */
-        .slide-example { background: linear-gradient(135deg, var(--deep-green) 0%, #2A5C4C 100%); color: var(--white); }
-        .slide-example h2 { color: var(--white); }
-        .blogger-breakdown { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; margin-top: 2.5rem; align-items: center; }
-        .blogger-avatar-section { text-align: center; }
-        .blogger-avatar { width: 120px; height: 120px; background: var(--coral); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 3px solid var(--gold); }
-        .blogger-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; }
-        .blogger-followers { font-size: 0.9rem; opacity: 0.7; margin-top: 0.3rem; }
-        .income-breakdown { background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px; }
-        .income-line { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .income-line:last-child { border-bottom: none; padding-top: 1.2rem; margin-top: 0.4rem; border-top: 2px solid var(--gold); }
-        .income-label { font-size: 0.95rem; }
-        .income-value { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); }
-        .income-line:last-child .income-value { font-size: 2rem; color: var(--white); }
-        .income-line .structure-detail { font-size: 0.75rem; opacity: 0.6; }
-        .conclusion-phrase { text-align: center; margin-top: 1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; }
+        /* Pay Plan */
+        .slide-payplan { background: var(--white); }
+        .payplan-timeline { display: flex; justify-content: center; align-items: stretch; gap: 0; margin-top: 2rem; }
+        .payplan-phase { flex: 1; max-width: 300px; position: relative; }
+        .payplan-phase::after { content: '→'; position: absolute; right: -15px; top: 50%; transform: translateY(-50%); font-size: 2rem; color: var(--coral); z-index: 10; }
+        .payplan-phase:last-child::after { display: none; }
+        .payplan-card { background: var(--off-white); padding: 2rem; border-radius: 12px; height: 100%; border: 2px solid transparent; }
+        .payplan-card.active { border-color: var(--coral); background: linear-gradient(135deg, var(--soft-pink) 0%, var(--off-white) 100%); }
+        .payplan-badge { display: inline-block; padding: 0.3rem 0.8rem; background: var(--coral); color: white; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; border-radius: 4px; margin-bottom: 1rem; }
+        .payplan-amount { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: var(--deep-green); }
+        .payplan-title { font-weight: 600; margin: 1rem 0 0.5rem; }
+        .payplan-list { list-style: none; font-size: 0.85rem; }
+        .payplan-list li { padding: 0.4rem 0; display: flex; align-items: flex-start; gap: 0.5rem; }
+        .payplan-list li::before { content: '✓'; color: var(--coral); font-weight: 700; }
+        .payplan-goal { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.1); font-size: 0.8rem; color: var(--coral); font-weight: 600; }
 
-        /* Slide 12: Compare */
-        .slide-compare { background: var(--off-white); }
-        .compare-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
-        .compare-column { padding: 1.5rem; border-radius: 8px; text-align: center; }
-        .compare-column.bad { background: #FEE2E2; }
-        .compare-column.neutral { background: #FEF3C7; }
-        .compare-column.good { background: #D1FAE5; border: 2px solid var(--deep-green); }
-        .compare-column-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.75rem; }
-        .compare-column-percent { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; }
-        .bad .compare-column-percent { color: #DC2626; }
-        .neutral .compare-column-percent { color: #D97706; }
-        .good .compare-column-percent { color: var(--deep-green); }
-        .compare-column-desc { font-size: 0.8rem; opacity: 0.8; margin-top: 0.75rem; }
-        .advantages-list { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-        .advantage-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem; background: var(--white); border-radius: 6px; font-size: 0.9rem; }
-        .advantage-item::before { content: '✓'; color: var(--deep-green); font-weight: 700; }
+        /* Franchise */
+        .slide-franchise { background: var(--deep-green); color: var(--white); }
+        .slide-franchise h2, .slide-franchise h3 { color: var(--white); }
+        .slide-franchise h3 { color: var(--gold); }
+        .franchise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem; }
+        .franchise-type { background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 12px; }
+        .franchise-type-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; margin-bottom: 1rem; }
+        .franchise-type-desc { font-size: 0.95rem; opacity: 0.8; margin-bottom: 1.5rem; }
+        .franchise-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .franchise-term { text-align: center; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px; }
+        .franchise-term .value { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+        .franchise-term .label { font-size: 0.75rem; opacity: 0.7; margin-top: 0.3rem; }
 
-        /* Slide 13: Unit */
-        .slide-unit { background: var(--white); }
-        .unit-visual { display: flex; justify-content: center; align-items: center; gap: 4rem; margin-top: 2.5rem; flex-wrap: wrap; }
-        .bouquet-price { text-align: center; }
-        .bouquet-price .price { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700; color: var(--deep-green); }
-        .bouquet-price .label { font-size: 0.85rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.1em; }
-        .cost-breakdown { width: 280px; }
-        .cost-item { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid rgba(0,0,0,0.1); font-size: 0.9rem; }
-        .cost-item .percent { font-weight: 600; color: var(--coral); }
-        .cost-total { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 2px solid var(--deep-green); display: flex; justify-content: space-between; font-weight: 600; }
-        .cost-total .percent { color: var(--deep-green); font-size: 1.1rem; }
-        .margin-highlight { text-align: center; margin-top: 2.5rem; padding: 1.5rem; background: var(--deep-green); color: var(--white); }
-        .margin-highlight .label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.8; }
-        .margin-highlight .value { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; color: var(--gold); }
+        /* Print */
+        .slide-print { background: var(--off-white); }
+        .print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 2rem; }
+        .print-visual { text-align: center; }
+        .print-box { width: 300px; height: 200px; margin: 0 auto; background: linear-gradient(135deg, var(--soft-pink) 0%, var(--coral) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 40px rgba(0,0,0,0.15); position: relative; }
+        .print-box::after { content: 'FLOW PRINT'; position: absolute; bottom: 10px; right: 15px; font-size: 0.6rem; letter-spacing: 0.2em; color: white; opacity: 0.8; }
+        .print-box-icon { font-size: 5rem; }
+        .print-stats { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; }
+        .print-stat { text-align: center; }
+        .print-stat .num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: var(--coral); }
+        .print-stat .label { font-size: 0.8rem; opacity: 0.7; }
+        .print-benefits { list-style: none; }
+        .print-benefits li { padding: 1rem 0; border-bottom: 1px solid rgba(0,0,0,0.1); display: flex; align-items: center; gap: 1rem; font-size: 1rem; }
+        .print-benefits li::before { content: '→'; color: var(--coral); font-weight: 700; font-size: 1.2rem; }
 
-        /* Slide 14: Pricing */
-        .slide-pricing { background: var(--soft-pink); }
-        .pricing-matrix { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: 0.75rem; margin-top: 2.5rem; max-width: 700px; margin-left: auto; margin-right: auto; }
-        .pricing-header { font-weight: 600; text-align: center; padding: 0.75rem; }
-        .pricing-header.size { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; }
-        .pricing-row-label { display: flex; align-items: center; gap: 0.4rem; font-weight: 500; font-size: 0.95rem; }
-        .pricing-cell { background: var(--white); padding: 1.2rem; text-align: center; border-radius: 6px; transition: all 0.3s ease; }
-        .pricing-cell:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
-        .pricing-cell .price { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--deep-green); }
-        .pricing-note { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8; }
+        /* Scale */
+        .slide-scale { background: var(--white); }
+        .scale-map { display: flex; justify-content: center; align-items: center; gap: 3rem; margin-top: 2rem; flex-wrap: wrap; }
+        .scale-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .scale-stat { background: var(--off-white); padding: 1.5rem 2rem; border-radius: 8px; text-align: center; }
+        .scale-stat .num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: var(--deep-green); }
+        .scale-stat .label { font-size: 0.85rem; opacity: 0.7; margin-top: 0.3rem; }
+        .scale-stat.highlight .num { color: var(--coral); }
+        .scale-hubs { display: flex; flex-wrap: wrap; gap: 0.8rem; max-width: 500px; }
+        .scale-hub { padding: 0.6rem 1.2rem; background: var(--deep-green); color: white; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+        .scale-hub.future { background: var(--sage); }
 
-        /* Slide 15: GTM */
-        .slide-gtm { background: var(--white); }
-        .timeline { display: flex; justify-content: space-between; margin-top: 2.5rem; position: relative; flex-wrap: wrap; gap: 1rem; }
-        .timeline::before { content: ''; position: absolute; top: 35px; left: 10%; right: 10%; height: 2px; background: var(--sage); }
-        .timeline-item { text-align: center; position: relative; flex: 1; min-width: 140px; }
-        .timeline-dot { width: 70px; height: 70px; background: var(--off-white); border: 3px solid var(--deep-green); border-radius: 50%; margin: 0 auto 1.2rem; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; position: relative; z-index: 1; }
-        .timeline-item.active .timeline-dot { background: var(--coral); border-color: var(--coral); }
-        .timeline-period { font-weight: 600; font-size: 0.8rem; color: var(--deep-green); margin-bottom: 0.3rem; }
-        .timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.3rem; }
-        .timeline-desc { font-size: 0.8rem; opacity: 0.7; max-width: 140px; margin: 0 auto; }
+        /* Financials */
+        .slide-financials { background: var(--off-white); }
+        .fin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .fin-card { background: var(--white); padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .fin-card .label { font-size: 0.85rem; opacity: 0.7; margin-bottom: 0.5rem; }
+        .fin-card .value { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: var(--deep-green); }
+        .fin-card .sub { font-size: 0.8rem; color: var(--coral); margin-top: 0.3rem; }
+        .fin-card.highlight { background: var(--deep-green); color: white; }
+        .fin-card.highlight .label { color: rgba(255,255,255,0.7); }
+        .fin-card.highlight .value { color: var(--coral); }
+        .fin-card.highlight .sub { color: var(--gold); }
 
-        /* Slide 16: Assets */
+        /* Assets */
         .slide-assets { background: var(--off-white); }
-        .assets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
-        .asset-card { background: var(--white); padding: 1.5rem; border-radius: 8px; display: flex; gap: 1.2rem; align-items: flex-start; transition: all 0.3s ease; }
-        .asset-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
-        .asset-icon { width: 50px; height: 50px; background: var(--deep-green); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
-        .asset-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.3rem; }
-        .asset-desc { font-size: 0.9rem; opacity: 0.8; }
-        .assets-conclusion { text-align: center; margin-top: 2.5rem; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--deep-green); }
+        .assets-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .asset-card { background: var(--white); padding: 2rem; border-radius: 12px; display: flex; align-items: flex-start; gap: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .asset-icon { font-size: 2.5rem; }
+        .asset-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .asset-desc { font-size: 0.9rem; opacity: 0.7; }
+        .assets-conclusion { text-align: center; margin-top: 2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--coral); font-weight: 600; }
 
-        /* Slide 17: Protection */
-        .slide-protection { background: var(--deep-green); color: var(--white); }
-        .slide-protection h2 { color: var(--white); }
-        .protection-blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
-        .protection-block { background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 8px; text-align: center; }
-        .protection-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
-        .protection-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.75rem; color: var(--gold); }
-        .protection-list { list-style: none; text-align: left; }
-        .protection-list li { padding: 0.4rem 0; font-size: 0.9rem; opacity: 0.9; display: flex; align-items: center; gap: 0.4rem; }
-        .protection-list li::before { content: '•'; color: var(--gold); }
-        .protection-main { text-align: center; margin-top: 2.5rem; padding: 1.5rem; background: var(--coral); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
-
-        /* Slide 18: Team */
+        /* Team */
         .slide-team { background: var(--off-white); }
-        .team-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
-        .team-card { background: var(--white); padding: 1.5rem; border-radius: 8px; text-align: center; transition: all 0.3s ease; }
-        .team-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
-        .team-card.featured { background: var(--deep-green); color: var(--white); }
-        .team-avatar { width: 80px; height: 80px; background: var(--sage); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
-        .team-card.featured .team-avatar { width: 100px; height: 100px; background: var(--coral); font-size: 2.5rem; }
-        .team-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.2rem; }
-        .team-role { font-size: 0.85rem; color: var(--coral); margin-bottom: 0.75rem; }
-        .team-card.featured .team-role { color: var(--gold); }
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+        .team-card { background: var(--white); padding: 2rem; border-radius: 12px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .team-card.featured { border: 2px solid var(--coral); }
+        .team-avatar { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 1.5rem; object-fit: cover; background: var(--soft-pink); overflow: hidden; }
+        .team-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .team-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--deep-green); }
+        .team-role { color: var(--coral); font-size: 0.9rem; margin: 0.5rem 0; font-weight: 500; }
         .team-bio { font-size: 0.85rem; opacity: 0.8; line-height: 1.5; }
-        .team-achievement { margin-top: 1rem; padding: 0.75rem; background: rgba(255,255,255,0.1); border-radius: 6px; font-size: 0.8rem; text-align: left; }
-        .team-card.featured .team-achievement { background: rgba(201, 169, 89, 0.2); color: var(--gold); }
+        .team-achievement { margin-top: 1rem; padding: 0.8rem; background: var(--off-white); border-radius: 6px; font-size: 0.8rem; }
 
-        /* Slide 19: Investment */
-        .slide-investment { background: var(--white); }
-        .investment-total { text-align: center; margin-bottom: 2.5rem; }
-        .investment-total .amount { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 700; color: var(--deep-green); }
-        .tranches { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
-        .tranche { background: var(--off-white); padding: 1.5rem; border-radius: 8px; width: 180px; text-align: center; position: relative; overflow: hidden; }
-        .tranche::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--sage); }
-        .tranche.first::before { background: var(--coral); }
-        .tranche-num { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; margin-bottom: 0.3rem; }
-        .tranche-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--deep-green); margin-bottom: 0.3rem; }
-        .tranche-purpose { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem; }
-        .tranche-desc { font-size: 0.75rem; opacity: 0.7; }
-        .investment-note { text-align: center; margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.7; font-style: italic; }
+        /* Final */
+        .slide-final { background: linear-gradient(135deg, var(--deep-green) 0%, #0D1F1A 100%); color: var(--white); text-align: center; }
+        .final-statement { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; line-height: 1.3; max-width: 900px; margin: 0 auto; color: var(--gold); }
+        .final-subtitle { font-size: 1.3rem; color: rgba(255,255,255,0.8); margin-top: 1rem; }
+        .final-logo { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 700; letter-spacing: 0.2em; margin-top: 3rem; color: var(--coral); }
+        .final-tagline { font-size: 1.2rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.6; margin-top: 1rem; }
+        .contact-info { margin-top: 3rem; }
+        .contact-name { font-size: 1.2rem; font-weight: 600; }
+        .contact-details { display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; font-size: 0.95rem; opacity: 0.8; }
+        .contact-details a { color: var(--gold); text-decoration: none; }
 
-        /* Slide 20: Final */
-        .slide-final { background: linear-gradient(135deg, var(--off-white) 0%, var(--soft-pink) 100%); text-align: center; }
-        .final-statement { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-style: italic; color: var(--deep-green); max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.5; }
-        .final-logo { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 9vw, 7rem); font-weight: 700; color: var(--deep-green); letter-spacing: 0.1em; margin-bottom: 0.75rem; }
-        .final-tagline { font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--coral); margin-bottom: 2.5rem; }
-        .contact-info { background: var(--white); display: inline-block; padding: 1.5rem 2.5rem; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
-        .contact-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
-        .contact-details { font-size: 0.9rem; opacity: 0.8; }
-        .contact-details a { color: var(--coral); text-decoration: none; font-weight: 500; }
-        .contact-details a:hover { text-decoration: underline; }
-        .contact-phone { margin-bottom: 0.3rem; }
-        .contact-tg { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
-
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
-
-        @media (max-width: 1024px) {
-            .slide { padding: 5rem 2rem 3rem; }
-            .paradox-grid, .product-grid, .blogger-breakdown { grid-template-columns: 1fr; gap: 2rem; }
-            .channels-grid, .compare-columns, .protection-blocks, .team-grid { grid-template-columns: 1fr; }
-            .timeline { flex-direction: column; gap: 1.5rem; }
-            .timeline::before { display: none; }
-            .bot-demo, .insight-timeline { flex-direction: column; }
-            .tranches { flex-direction: column; align-items: center; }
-        }
-        @media (max-width: 768px) {
-            .nav { padding: 1rem; }
-            .nav-progress { display: none; }
-            .pricing-matrix { grid-template-columns: 1fr; }
-            .pricing-header.empty { display: none; }
-            .assets-grid, .advantages-list { grid-template-columns: 1fr; }
+        @media (max-width: 900px) {
+            .paradox-grid, .product-grid, .channels-grid, .franchise-grid, .print-grid, .revenue-grid, .fin-grid, .team-grid, .assets-grid { grid-template-columns: 1fr; }
+            .payplan-timeline { flex-direction: column; align-items: center; }
+            .payplan-phase::after { display: none; }
         }
     </style>
 </head>
@@ -347,57 +298,98 @@
         <div class="nav-slide-num" id="slideNum">01 / 20</div>
     </nav>
 
+    <!-- 1: Title -->
     <section class="slide slide-title" id="slide-1">
         <div class="floral-corner top-right"></div>
         <div class="floral-corner bottom-left"></div>
-        <span class="title-flower left">🌸</span>
-        <span class="title-flower right">🌹</span>
+        <div class="title-flower left">🌸</div>
+        <div class="title-flower right">🌹</div>
         <div class="slide-content">
             <h1>FLOW TO GO</h1>
-            <p class="tagline">Первая промышленная платформа цветочных брендов</p>
+            <p class="tagline">Производство + Франчайзинг + Платформа</p>
+            <p class="subtitle">Гибридная модель цветочного бизнеса нового поколения</p>
             <p class="date">Февраль 2026</p>
         </div>
     </section>
 
+    <!-- 2: Paradox -->
     <section class="slide slide-paradox" id="slide-2">
         <div class="floral-corner top-right"></div>
         <div class="slide-content">
             <h3>Парадокс рынка</h3>
             <h2>450+ млрд ₽ рынок. Ноль федеральных сетей.</h2>
             <div class="paradox-grid">
-                <div class="industry-bars">
-                    <p style="margin-bottom: 1rem; opacity: 0.7;">35 лет рыночной экономики:</p>
-                    <div class="industry-bar"><span class="label">Аптеки</span><div class="bar" style="width: 280px;">15 000+ точек</div></div>
-                    <div class="industry-bar"><span class="label">Кофейни</span><div class="bar" style="width: 180px;">2 000+ точек</div></div>
-                    <div class="industry-bar"><span class="label">Пекарни</span><div class="bar" style="width: 160px;">1 500+ точек</div></div>
-                    <div class="industry-bar"><span class="label">Барбершопы</span><div class="bar" style="width: 140px;">1 000+ точек</div></div>
-                    <div class="industry-bar flowers"><span class="label">Цветы</span><div class="bar">~100</div></div>
+                <div>
+                    <p style="margin-bottom: 1.5rem;">35 лет рыночной экономики:</p>
+                    <div class="industry-bars">
+                        <div class="industry-bar"><span class="label">Аптеки</span><div class="bar" style="width: 300px;">15 000+ точек</div></div>
+                        <div class="industry-bar"><span class="label">Кофейни</span><div class="bar" style="width: 200px;">2 000+ точек</div></div>
+                        <div class="industry-bar"><span class="label">Пекарни</span><div class="bar" style="width: 180px;">1 500+ точек</div></div>
+                        <div class="industry-bar"><span class="label">Барбершопы</span><div class="bar" style="width: 150px;">1 000+ точек</div></div>
+                        <div class="industry-bar flowers"><span class="label">Цветы</span><div class="bar">~100</div></div>
+                    </div>
+                </div>
+                <div>
                     <div class="market-growth">
                         <div class="current">450 млрд ₽ в 2025</div>
                         <div class="forecast">→ 500 млрд ₽ к 2026 году (+15% ежегодно)</div>
                     </div>
+                    <div class="why-text">Почему?</div>
                 </div>
-                <div><p class="why-text">Почему?</p></div>
             </div>
         </div>
     </section>
 
+    <!-- 3: Problem COMBINED -->
     <section class="slide slide-problem" id="slide-3">
         <div class="slide-content">
-            <h3>Корень проблемы</h3>
-            <h2>Цветочный бизнес застрял в XIX веке</h2>
-            <p class="large-text" style="color: rgba(255,255,255,0.9);">Ремесленничество не масштабируется</p>
-            <ul class="problem-list">
-                <li>Уникальный скоропортящийся продукт</li>
-                <li>Дефицит профессиональных флористов</li>
-                <li>Невозможность стандартизации</li>
-                <li>15% списания — норма отрасли</li>
-                <li>Качество зависит от конкретного человека</li>
-            </ul>
-            <div class="flowwow-quote">FlowWow не решил проблему — просто собрал 14 000 ремесленников на одном сайте.</div>
+            <h3>Проблема</h3>
+            <h2>Офлайн-цветочный бизнес умирает</h2>
+            <div class="problem-stat">
+                <div class="big-num">-70%</div>
+                <div class="big-label">магазинов закрылось в Уфе за последние годы</div>
+            </div>
+            <div class="problem-context">
+                <div class="problem-context-item">
+                    <div class="num">500+</div>
+                    <div class="label">было</div>
+                </div>
+                <div class="problem-context-item">
+                    <div class="num">148</div>
+                    <div class="label">осталось</div>
+                </div>
+                <div class="problem-context-item">
+                    <div class="num">0</div>
+                    <div class="label">успешных франшиз</div>
+                </div>
+            </div>
+            <p style="text-align: center; margin: 1.5rem 0; color: var(--gold); font-size: 1.1rem;">Почему? Застряли на уровне ремесленного производства:</p>
+            <div class="problem-reasons">
+                <div class="problem-reason">
+                    <div class="problem-reason-icon">💸</div>
+                    <div class="problem-reason-text">Дорогая аренда</div>
+                </div>
+                <div class="problem-reason">
+                    <div class="problem-reason-icon">📉</div>
+                    <div class="problem-reason-text">Низкая загрузка</div>
+                </div>
+                <div class="problem-reason">
+                    <div class="problem-reason-icon">👩‍🎨</div>
+                    <div class="problem-reason-text">Дефицит флористов</div>
+                </div>
+                <div class="problem-reason">
+                    <div class="problem-reason-icon">🗑️</div>
+                    <div class="problem-reason-text">Списания 30%</div>
+                </div>
+                <div class="problem-reason">
+                    <div class="problem-reason-icon">🎯</div>
+                    <div class="problem-reason-text">Нет стандартизации</div>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- 4: Insight -->
     <section class="slide slide-insight" id="slide-4">
         <div class="floral-corner bottom-left"></div>
         <div class="slide-content">
@@ -406,48 +398,74 @@
             <div class="insight-timeline">
                 <div class="timeline-point">
                     <div class="timeline-year">1908</div>
-                    <p class="timeline-desc">Генри Форд запустил конвейер.<br>Автомобиль перестал быть роскошью.</p>
+                    <div class="timeline-desc">Генри Форд запустил конвейер.<br>Автомобиль перестал быть роскошью.</div>
                 </div>
                 <div class="timeline-arrow">→</div>
                 <div class="timeline-point">
                     <div class="timeline-year">2026</div>
-                    <p class="timeline-desc">FLOW TO GO запускает конвейер букетов.<br>Цветочный бизнес становится масштабируемым.</p>
+                    <div class="timeline-desc">FLOW TO GO запускает конвейер букетов.<br>Цветочный бизнес становится масштабируемым.</div>
                 </div>
             </div>
-            <div class="insight-conclusion">Мы не открываем магазины. Мы строим фабрики букетов.</div>
+            <div class="insight-conclusion">
+                Мы не открываем магазины. Мы строим фабрики букетов.
+            </div>
         </div>
     </section>
 
+    <!-- 5: Solution -->
     <section class="slide slide-solution" id="slide-5">
         <div class="floral-corner top-right"></div>
         <div class="slide-content">
             <h3>Решение</h3>
             <h2>Как это работает</h2>
             <div class="solution-flow">
-                <div class="flow-box"><div class="flow-box-icon">🏭</div><div class="flow-box-title">Дарк-стор</div><div class="flow-box-desc">Сборка + печать</div></div>
+                <div class="flow-box">
+                    <div class="flow-box-icon">🏭</div>
+                    <div class="flow-box-title">Дарк-стор</div>
+                    <div class="flow-box-desc">Сборка + печать</div>
+                </div>
                 <div class="flow-arrow">→</div>
-                <div class="flow-box"><div class="flow-box-icon">📦</div><div class="flow-box-title">12 SKU</div><div class="flow-box-desc">4 букета × 3 размера</div></div>
+                <div class="flow-box">
+                    <div class="flow-box-icon">📦</div>
+                    <div class="flow-box-title">12 SKU</div>
+                    <div class="flow-box-desc">4 букета × 3 размера</div>
+                </div>
                 <div class="flow-arrow">→</div>
-                <div class="flow-box"><div class="flow-box-icon">🚚</div><div class="flow-box-title">Доставка</div><div class="flow-box-desc">Яндекс / Достависта</div></div>
+                <div class="flow-box">
+                    <div class="flow-box-icon">🚚</div>
+                    <div class="flow-box-title">Доставка</div>
+                    <div class="flow-box-desc">Яндекс / Достависта</div>
+                </div>
                 <div class="flow-arrow">→</div>
-                <div class="flow-box"><div class="flow-box-icon">💐</div><div class="flow-box-title">Клиент</div><div class="flow-box-desc">Через Telegram</div></div>
+                <div class="flow-box">
+                    <div class="flow-box-icon">💐</div>
+                    <div class="flow-box-title">Клиент</div>
+                    <div class="flow-box-desc">Через Telegram</div>
+                </div>
             </div>
             <div class="efficiency-compare">
-                <div class="compare-item"><div class="compare-num coral">10</div><div>букетов/смена</div><div style="font-size: 0.8rem; opacity: 0.6;">в магазине</div></div>
-                <div style="font-size: 1.5rem; color: var(--sage);">vs</div>
-                <div class="compare-item"><div class="compare-num green">60</div><div>букетов/смена</div><div style="font-size: 0.8rem; opacity: 0.6;">на конвейере</div></div>
+                <div class="compare-item">
+                    <div class="compare-num green">10</div>
+                    <div>букетов/смена<br><small>в магазине</small></div>
+                </div>
+                <div class="compare-item" style="font-size: 2rem; color: var(--coral);">vs</div>
+                <div class="compare-item">
+                    <div class="compare-num coral">60</div>
+                    <div>букетов/смена<br><small>на конвейере</small></div>
+                </div>
             </div>
             <div class="efficiency-multiplier">×6 эффективность</div>
         </div>
     </section>
 
+    <!-- 6: Product with IMAGE -->
     <section class="slide slide-product" id="slide-6">
         <div class="slide-content">
             <h3>Продукт</h3>
             <h2>Коробка = Упаковка + Защита + Ваза</h2>
             <div class="product-grid">
                 <div class="product-visual">
-                    <img src="box-sketch.png" alt="Коробка-трансформер FLOW TO GO" class="product-image">
+                    <img src="box.png" alt="Коробка-трансформер" class="product-image">
                 </div>
                 <div>
                     <ul class="product-features">
@@ -464,222 +482,553 @@
         </div>
     </section>
 
+    <!-- 7: Channels -->
     <section class="slide slide-channels" id="slide-7">
-        <div class="floral-corner bottom-left"></div>
         <div class="slide-content">
             <h3>Каналы сбыта</h3>
             <h2>Один продукт — три рынка</h2>
             <div class="channels-grid">
-                <div class="channel-card b2c"><div class="channel-icon">📱</div><div class="channel-title">B2C: Блогеры</div><div class="channel-subtitle">«Запусти свой бренд»</div><div class="channel-desc">White-label платформа. Telegram-бот. MLM-механика.</div></div>
-                <div class="channel-card collab"><div class="channel-icon">✨</div><div class="channel-title">Коллаборации</div><div class="channel-subtitle">Дизайнеры и бренды</div><div class="channel-desc">Лимитированные коллекции. «Цветы от Кати by FLOW TO GO»</div></div>
-                <div class="channel-card b2b"><div class="channel-icon">🏢</div><div class="channel-title">B2B: Корпорации</div><div class="channel-subtitle">3 000 букетов для Сбера</div><div class="channel-desc">Брендированные коробки. Конкуренты не способны.</div><div class="blue-ocean-tag">Голубой океан</div></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="slide slide-bot" id="slide-8">
-        <div class="slide-content">
-            <h3>Технология</h3>
-            <h2>Один бот — тысячи брендов</h2>
-            <div class="bot-demo">
-                <div class="phone-mockup"><div class="phone-screen"><div class="telegram-header"><div class="telegram-avatar">🌸</div><div><div class="telegram-name">FLOW TO GO Bot</div><div class="telegram-status">online</div></div></div><div class="telegram-chat"><div class="chat-bubble">🌸 Добро пожаловать в магазин<span class="brand-name">КАТИ КАРНАВАЛ</span><img src="girl-flowers.png" alt="Коробки с цветами" class="chat-image">Выберите букет для особенного момента ✨<div class="chat-button">Выбрать букет →</div></div></div></div></div>
-                <div>
-                    <ul class="bot-features">
-                        <li>Клиент навсегда привязан к блогеру</li>
-                        <li>Персонализация без приложения</li>
-                        <li>Запуск бренда = 1 ссылка</li>
-                        <li>Не нужно ставить приложение</li>
-                    </ul>
-                    <p style="margin-top: 1.5rem; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold);">t.me/flowtogobot?start=katya</p>
+                <div class="channel-card b2c">
+                    <div class="channel-icon">📱</div>
+                    <div class="channel-title">B2C: Блогеры</div>
+                    <div class="channel-subtitle">«Запусти свой бренд»</div>
+                    <div class="channel-desc">White-label платформа. Telegram-бот. MLM-механика.</div>
+                </div>
+                <div class="channel-card collab">
+                    <div class="channel-icon">✨</div>
+                    <div class="channel-title">Коллаборации</div>
+                    <div class="channel-subtitle">Дизайнеры и бренды</div>
+                    <div class="channel-desc">Лимитированные коллекции. «Цветы от Кати by FLOW TO GO»</div>
+                </div>
+                <div class="channel-card b2b">
+                    <div class="channel-icon">🏢</div>
+                    <div class="channel-title">B2B: Корпорации</div>
+                    <div class="channel-subtitle">3 000 букетов для Сбера</div>
+                    <div class="channel-desc">Брендированные коробки. Конкуренты не способны.</div>
+                    <div class="blue-ocean-tag">Голубой океан</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="slide slide-personal" id="slide-9">
+    <!-- 8: SKU - UPDATED PRICES -->
+    <section class="slide slide-sku" id="slide-8">
         <div class="floral-corner top-right"></div>
-        <div class="slide-content">
-            <h3>Мотивация блогеров</h3>
-            <h2>Чем больше продаёшь — тем больше %</h2>
-            <table class="rates-table">
-                <thead><tr><th>Продажи / месяц</th><th>Ставка</th></tr></thead>
-                <tbody>
-                    <tr><td>Любой объём</td><td class="rate">15%</td></tr>
-                    <tr><td>от 100 000 ₽</td><td class="rate">17%</td></tr>
-                    <tr><td>от 500 000 ₽</td><td class="rate">20%</td></tr>
-                    <tr><td>от 1 000 000 ₽</td><td class="rate">24%</td></tr>
-                </tbody>
-            </table>
-            <div class="example-box"><div class="calc">1,2 млн ₽ × 24%</div><div class="result">= 288 000 ₽</div><p style="font-size: 0.8rem; opacity: 0.7;">только личные продажи</p></div>
-        </div>
-    </section>
-
-    <section class="slide slide-mlm" id="slide-10">
-        <div class="floral-corner bottom-left"></div>
-        <div class="slide-content">
-            <h3>Реферальная система</h3>
-            <h2>Строй сеть — получай с глубины</h2>
-            <div class="mlm-visual">
-                <div class="pyramid">
-                    <div class="pyramid-level level-1"><div class="level-percent">5%</div><div class="level-info"><div class="level-title">Уровень 1</div><div class="level-condition">Сразу с приведённых</div></div></div>
-                    <div class="pyramid-level level-2"><div class="level-percent">+3%</div><div class="level-info"><div class="level-title">Уровень 2</div><div class="level-condition">При 10 активных в 1-й линии</div></div></div>
-                    <div class="pyramid-level level-3"><div class="level-percent">+2%</div><div class="level-info"><div class="level-title">Уровень 3</div><div class="level-condition">При 25 активных в 1-й линии</div></div></div>
-                </div>
-            </div>
-            <div class="mlm-rule">⚡ Условие: сам продаёшь от 100К/мес • Активный = продажи от 100К</div>
-        </div>
-    </section>
-
-    <section class="slide slide-example" id="slide-11">
-        <div class="slide-content">
-            <h2>1,6 млн ₽/месяц — реальный сценарий</h2>
-            <div class="blogger-breakdown">
-                <div class="blogger-avatar-section"><div class="blogger-avatar" style="overflow: hidden; padding: 0;"><img src="girl-flowers.png" alt="Катя-Карнавал" style="width: 100%; height: 100%; object-fit: cover;"></div><div class="blogger-name">Катя-Карнавал</div><div class="blogger-followers">1 000 000 подписчиков</div></div>
-                <div class="income-breakdown">
-                    <div class="income-line"><div><div class="income-label">Личные продажи</div><div class="structure-detail">1,2 млн × 24%</div></div><div class="income-value">288 000 ₽</div></div>
-                    <div class="income-line"><div><div class="income-label">1-я линия</div><div class="structure-detail">25 × 200К × 5%</div></div><div class="income-value">250 000 ₽</div></div>
-                    <div class="income-line"><div><div class="income-label">2-я линия</div><div class="structure-detail">75 × 200К × 3%</div></div><div class="income-value">450 000 ₽</div></div>
-                    <div class="income-line"><div><div class="income-label">3-я линия</div><div class="structure-detail">150 × 200К × 2%</div></div><div class="income-value">600 000 ₽</div></div>
-                    <div class="income-line"><div class="income-label" style="font-weight: 600;">ИТОГО</div><div class="income-value">1 588 000 ₽</div></div>
-                </div>
-            </div>
-            <div class="conclusion-phrase">Это не подработка. Это бизнес.</div>
-        </div>
-    </section>
-
-    <section class="slide slide-compare" id="slide-12">
-        <div class="floral-corner top-right"></div>
-        <div class="slide-content">
-            <h3>Экономика</h3>
-            <h2>Мы платим меньше, чем альтернативы</h2>
-            <div class="compare-columns">
-                <div class="compare-column bad"><div class="compare-column-title">FlowWow</div><div class="compare-column-percent">до 40%</div><div class="compare-column-desc">Комиссия + эквайринг + кэшбэк</div></div>
-                <div class="compare-column neutral"><div class="compare-column-title">Своя розница</div><div class="compare-column-percent">35-50%</div><div class="compare-column-desc">Аренда + персонал + маркетинг</div></div>
-                <div class="compare-column good"><div class="compare-column-title">FLOW TO GO</div><div class="compare-column-percent">34%</div><div class="compare-column-desc">Максимум блогерам</div></div>
-            </div>
-            <div class="advantages-list">
-                <div class="advantage-item">Нет аренды розницы</div>
-                <div class="advantage-item">Нет флористов на точках</div>
-                <div class="advantage-item">Нет маркетингового бюджета</div>
-                <div class="advantage-item">Минимум списаний</div>
-            </div>
-        </div>
-    </section>
-
-    <section class="slide slide-unit" id="slide-13">
-        <div class="slide-content">
-            <h3>Unit-экономика</h3>
-            <h2>Экономика одного букета</h2>
-            <div class="unit-visual">
-                <div class="bouquet-price"><div class="label">Средний букет</div><div class="price">6 900 ₽</div></div>
-                <div class="cost-breakdown">
-                    <div class="cost-item"><span>Себестоимость</span><span class="percent">~35%</span></div>
-                    <div class="cost-item"><span>Доставка</span><span class="percent">~10%</span></div>
-                    <div class="cost-item"><span>Блогер (средн.)</span><span class="percent">~18%</span></div>
-                    <div class="cost-item"><span>Эквайринг</span><span class="percent">~5%</span></div>
-                    <div class="cost-total"><span>Расходы</span><span class="percent">~68%</span></div>
-                </div>
-            </div>
-            <div class="margin-highlight"><div class="label">Маржа платформы</div><div class="value">~32%</div></div>
-        </div>
-    </section>
-
-    <section class="slide slide-pricing" id="slide-14">
-        <div class="floral-corner bottom-left"></div>
         <div class="slide-content">
             <h3>Ассортимент</h3>
             <h2>4 букета × 3 размера = 12 SKU</h2>
-            <div class="pricing-matrix">
-                <div class="pricing-header empty"></div><div class="pricing-header size">S</div><div class="pricing-header size">M</div><div class="pricing-header size">L</div>
-                <div class="pricing-row-label">🌹 Классика</div><div class="pricing-cell"><div class="price">3 900 ₽</div></div><div class="pricing-cell"><div class="price">6 900 ₽</div></div><div class="pricing-cell"><div class="price">9 900 ₽</div></div>
-                <div class="pricing-row-label">🌸 Нежность</div><div class="pricing-cell"><div class="price">3 900 ₽</div></div><div class="pricing-cell"><div class="price">6 900 ₽</div></div><div class="pricing-cell"><div class="price">9 900 ₽</div></div>
-                <div class="pricing-row-label">🌺 Яркость</div><div class="pricing-cell"><div class="price">3 900 ₽</div></div><div class="pricing-cell"><div class="price">6 900 ₽</div></div><div class="pricing-cell"><div class="price">9 900 ₽</div></div>
-                <div class="pricing-row-label">🌻 Сезонный</div><div class="pricing-cell"><div class="price">3 900 ₽</div></div><div class="pricing-cell"><div class="price">6 900 ₽</div></div><div class="pricing-cell"><div class="price">9 900 ₽</div></div>
-            </div>
-            <p class="pricing-note">Сегмент: средний+ и премиум • Обновление: каждые 2 месяца</p>
+            <table class="sku-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th class="size-header">S</th>
+                        <th class="size-header">M</th>
+                        <th class="size-header">L</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🌹 Классика</td>
+                        <td class="price">2 500 ₽</td>
+                        <td class="price">4 500 ₽</td>
+                        <td class="price">8 500 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>🌸 Нежность</td>
+                        <td class="price">2 500 ₽</td>
+                        <td class="price">4 500 ₽</td>
+                        <td class="price">8 500 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>🌺 Яркость</td>
+                        <td class="price">2 500 ₽</td>
+                        <td class="price">4 500 ₽</td>
+                        <td class="price">8 500 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>🌻 Сезонный</td>
+                        <td class="price">2 500 ₽</td>
+                        <td class="price">4 500 ₽</td>
+                        <td class="price">8 500 ₽</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="sku-note">Сегмент: средний+ и премиум • Обновление: каждые 2 месяца</p>
         </div>
     </section>
 
-    <section class="slide slide-gtm" id="slide-15">
+    <!-- 9: Hybrid Model -->
+    <section class="slide slide-hybrid" id="slide-9">
+        <div class="floral-corner bottom-left"></div>
+        <div class="slide-content">
+            <h3>Гибридная модель</h3>
+            <h2>Хабы + Партнёры = Федеральный охват</h2>
+            <div class="hybrid-diagram">
+                <div class="hybrid-partners">
+                    <div class="hybrid-partner">
+                        <div class="icon">🆕</div>
+                        <div class="title">Новичок</div>
+                        <div class="desc">Дарк-стор с холодильником</div>
+                    </div>
+                    <div class="hybrid-partner">
+                        <div class="icon">🏪</div>
+                        <div class="title">Салон</div>
+                        <div class="desc">Загибающийся магазин → партнёр</div>
+                    </div>
+                    <div class="hybrid-partner">
+                        <div class="icon">🚗</div>
+                        <div class="title">Курьер</div>
+                        <div class="desc">Доставка по городу</div>
+                    </div>
+                    <div class="hybrid-partner">
+                        <div class="icon">📱</div>
+                        <div class="title">Блогер</div>
+                        <div class="desc">Продажи в соцсетях</div>
+                    </div>
+                </div>
+                <div class="hybrid-arrows">
+                    <div class="hybrid-arrow">
+                        <span class="hybrid-arrow-icon">←</span>
+                        <span class="hybrid-arrow-text">Готовые букеты в коробках</span>
+                    </div>
+                    <div class="hybrid-arrow">
+                        <span class="hybrid-arrow-icon">→</span>
+                        <span class="hybrid-arrow-text">Паушальный взнос</span>
+                    </div>
+                </div>
+                <div class="hybrid-center">
+                    <div class="title">ХАБЫ</div>
+                    <div class="count">10</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">производств</div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem; color: var(--coral); font-weight: 600;">
+                Мы производим. Партнёры доставляют. Все зарабатывают.
+            </p>
+        </div>
+    </section>
+
+    <!-- 10: Revenue -->
+    <section class="slide slide-revenue" id="slide-10">
+        <div class="slide-content">
+            <h3>Монетизация</h3>
+            <h2>4 потока дохода</h2>
+            <div class="revenue-grid">
+                <div class="revenue-card main">
+                    <div class="revenue-icon">💐</div>
+                    <div class="revenue-title">Продажа букетов</div>
+                    <div class="revenue-desc">Прямые продажи через блогеров и платформу</div>
+                    <div class="revenue-margin">Маржа 30%</div>
+                </div>
+                <div class="revenue-card franchise">
+                    <div class="revenue-icon">🤝</div>
+                    <div class="revenue-title">Франчайзинг</div>
+                    <div class="revenue-desc">Паушальный взнос от партнёров</div>
+                    <div class="revenue-margin">Маржа 50%</div>
+                </div>
+                <div class="revenue-card boxes">
+                    <div class="revenue-icon">📦</div>
+                    <div class="revenue-title">FLOW PRINT</div>
+                    <div class="revenue-desc">Продажа коробок другим игрокам рынка</div>
+                    <div class="revenue-margin">Маржа 40%</div>
+                </div>
+                <div class="revenue-card platform">
+                    <div class="revenue-icon">🌐</div>
+                    <div class="revenue-title">Платформа</div>
+                    <div class="revenue-desc">Комиссия с заказов через приложение</div>
+                    <div class="revenue-margin">Маржа 15%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11: Franchise -->
+    <section class="slide slide-franchise" id="slide-11">
+        <div class="slide-content">
+            <h3>Франчайзинг</h3>
+            <h2>Два типа партнёров</h2>
+            <div class="franchise-grid">
+                <div class="franchise-type">
+                    <div class="franchise-type-title">🆕 Новичок (Дарк-стор)</div>
+                    <div class="franchise-type-desc">Холодильник + склад 20-30 м². Получает готовые букеты, развозит по городу.</div>
+                    <div class="franchise-terms">
+                        <div class="franchise-term">
+                            <div class="value">150К</div>
+                            <div class="label">паушальный</div>
+                        </div>
+                        <div class="franchise-term">
+                            <div class="value">0 ₽</div>
+                            <div class="label">роялти</div>
+                        </div>
+                        <div class="franchise-term">
+                            <div class="value">300К</div>
+                            <div class="label">инвестиции</div>
+                        </div>
+                        <div class="franchise-term">
+                            <div class="value">80К+</div>
+                            <div class="label">прибыль/мес</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="franchise-type">
+                    <div class="franchise-type-title">🏪 Действующий салон</div>
+                    <div class="franchise-type-desc">Загибающийся магазин получает второе дыхание. Добавляет линейку FLOW TO GO.</div>
+                    <div class="franchise-terms">
+                        <div class="franchise-term">
+                            <div class="value">100К</div>
+                            <div class="label">паушальный</div>
+                        </div>
+                        <div class="franchise-term">
+                            <div class="value">0 ₽</div>
+                            <div class="label">роялти</div>
+                        </div>
+                        <div class="franchise-term">
+                            <div class="value">50К</div>
+                            <div class="label">ребрендинг</div>
+                        </div>
+                        <div class="franchise-term">
+                            <div class="value">+50К</div>
+                            <div class="label">доп. прибыль</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; color: var(--gold); font-size: 1.1rem;">
+                Роялти 0 ₽ — наш доход уже заложен в продукте
+            </p>
+        </div>
+    </section>
+
+    <!-- 12: FLOW PRINT -->
+    <section class="slide slide-print" id="slide-12">
         <div class="floral-corner top-right"></div>
         <div class="slide-content">
-            <h3>Go-to-Market</h3>
-            <h2>От MVP до федеральной сети</h2>
-            <div class="timeline">
-                <div class="timeline-item active"><div class="timeline-dot">🚀</div><div class="timeline-period">Q1-Q2 2026</div><div class="timeline-title">MVP Уфа</div><div class="timeline-desc">3 месяца. Внешняя типография.</div></div>
-                <div class="timeline-item"><div class="timeline-dot">🏭</div><div class="timeline-period">Q3-Q4 2026</div><div class="timeline-title">Хаб #1</div><div class="timeline-desc">Москва. 4 мес на запуск.</div></div>
-                <div class="timeline-item"><div class="timeline-dot">🏭</div><div class="timeline-period">Q1-Q2 2027</div><div class="timeline-title">Хаб #2</div><div class="timeline-desc">СПБ. 4 мес на запуск.</div></div>
-                <div class="timeline-item"><div class="timeline-dot">🏭</div><div class="timeline-period">Q3-Q4 2027</div><div class="timeline-title">Хаб #3</div><div class="timeline-desc">Поволжье. 4 мес на запуск.</div></div>
+            <h3>Дополнительная монетизация</h3>
+            <h2>FLOW PRINT — продажа коробок рынку</h2>
+            <div class="print-grid">
+                <div class="print-visual">
+                    <div class="print-box">
+                        <div class="print-box-icon">📦</div>
+                    </div>
+                    <div class="print-stats">
+                        <div class="print-stat">
+                            <div class="num">148</div>
+                            <div class="label">салонов в Уфе</div>
+                        </div>
+                        <div class="print-stat">
+                            <div class="num">10К+</div>
+                            <div class="label">по России</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <ul class="print-benefits">
+                        <li>Патентованный дизайн коробки-трансформера</li>
+                        <li>Все увидят что у нас «стреляет» — побегут за коробками</li>
+                        <li>На дне коробки: «Отпечатано в FLOW PRINT»</li>
+                        <li>Конкуренты становятся клиентами</li>
+                        <li>Себестоимость 250₽ → продажа 500-600₽</li>
+                        <li>Маржа 40% на каждой коробке</li>
+                    </ul>
+                    <p style="margin-top: 2rem; padding: 1.5rem; background: var(--deep-green); color: white; border-radius: 8px; text-align: center; font-weight: 600;">
+                        Зарабатываем и на своих букетах, и на чужих
+                    </p>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- 13: Scale -->
+    <section class="slide slide-scale" id="slide-13">
+        <div class="slide-content">
+            <h3>Масштаб</h3>
+            <h2>10 хабов = покрытие всей России</h2>
+            <div class="scale-map">
+                <div class="scale-hubs">
+                    <div class="scale-hub">Москва</div>
+                    <div class="scale-hub">Санкт-Петербург</div>
+                    <div class="scale-hub">Уфа (MVP)</div>
+                    <div class="scale-hub">Казань</div>
+                    <div class="scale-hub">Екатеринбург</div>
+                    <div class="scale-hub future">Новосибирск</div>
+                    <div class="scale-hub future">Краснодар</div>
+                    <div class="scale-hub future">Нижний Новгород</div>
+                    <div class="scale-hub future">Самара</div>
+                    <div class="scale-hub future">Ростов-на-Дону</div>
+                </div>
+                <div class="scale-stats">
+                    <div class="scale-stat highlight">
+                        <div class="num">10</div>
+                        <div class="label">хабов</div>
+                    </div>
+                    <div class="scale-stat">
+                        <div class="num">500+</div>
+                        <div class="label">партнёров</div>
+                    </div>
+                    <div class="scale-stat">
+                        <div class="num">3000+</div>
+                        <div class="label">блогеров</div>
+                    </div>
+                    <div class="scale-stat highlight">
+                        <div class="num">85%</div>
+                        <div class="label">охват зоной доставки</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14: Financials - FIXED -->
+    <section class="slide slide-financials" id="slide-14">
+        <div class="slide-content">
+            <h3>Финансы (Year 3)</h3>
+            <h2>Прогноз при 10 хабах</h2>
+            <div class="fin-grid">
+                <div class="fin-card">
+                    <div class="label">Выручка</div>
+                    <div class="value">5 млрд</div>
+                    <div class="sub">₽/год</div>
+                </div>
+                <div class="fin-card">
+                    <div class="label">EBITDA</div>
+                    <div class="value">900 млн</div>
+                    <div class="sub">маржа 18%</div>
+                </div>
+                <div class="fin-card highlight">
+                    <div class="label">Капитализация</div>
+                    <div class="value">5 млрд</div>
+                    <div class="sub">мультипликатор 5-6x</div>
+                </div>
+                <div class="fin-card">
+                    <div class="label">Окупаемость</div>
+                    <div class="value">18-30</div>
+                    <div class="sub">месяцев</div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem;">
+                Детальная финансовая модель в Excel прилагается
+            </p>
+        </div>
+    </section>
+
+    <!-- 15: Pay Plan -->
+    <section class="slide slide-payplan" id="slide-15">
+        <div class="floral-corner bottom-left"></div>
+        <div class="slide-content">
+            <h3>Pay Plan</h3>
+            <h2>Поэтапное финансирование</h2>
+            <div class="payplan-timeline">
+                <div class="payplan-phase">
+                    <div class="payplan-card active">
+                        <div class="payplan-badge">СЕЙЧАС</div>
+                        <div class="payplan-amount">3 млн</div>
+                        <div class="payplan-title">MVP 0.1</div>
+                        <ul class="payplan-list">
+                            <li>Разработка коробки-трансформера</li>
+                            <li>Печать 500 коробок</li>
+                            <li>Тест с 15-20 блогерами (бартер)</li>
+                            <li>Простой лендинг + Telegram-бот</li>
+                            <li>БЕЗ реферальной системы</li>
+                        </ul>
+                        <div class="payplan-goal">Цель: 100+ заказов. Проверить unit-экономику.</div>
+                    </div>
+                </div>
+                <div class="payplan-phase">
+                    <div class="payplan-card">
+                        <div class="payplan-badge">ПОСЛЕ ТЕСТА</div>
+                        <div class="payplan-amount">7 млн</div>
+                        <div class="payplan-title">MVP 1.0</div>
+                        <ul class="payplan-list">
+                            <li>Полноценный IT (бот + CRM)</li>
+                            <li>Реферальная система</li>
+                            <li>Запуск дарк-стора Уфа</li>
+                            <li>50+ активных блогеров</li>
+                            <li>Первые франчайзи</li>
+                        </ul>
+                        <div class="payplan-goal">Цель: 500 заказов/мес</div>
+                    </div>
+                </div>
+                <div class="payplan-phase">
+                    <div class="payplan-card">
+                        <div class="payplan-badge">МАСШТАБ</div>
+                        <div class="payplan-amount">90 млн</div>
+                        <div class="payplan-title">Федеральная сеть</div>
+                        <ul class="payplan-list">
+                            <li>10 производственных хабов</li>
+                            <li>500+ франчайзи-партнёров</li>
+                            <li>Запуск FLOW PRINT</li>
+                            <li>Собственная платформа</li>
+                            <li>3000+ блогеров</li>
+                        </ul>
+                        <div class="payplan-goal">Цель: 50 000 заказов/мес</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 16: Quick Start -->
     <section class="slide slide-assets" id="slide-16">
         <div class="slide-content">
-            <h3>Unfair Advantage</h3>
-            <h2>Что уже есть</h2>
+            <h3>Быстрый старт</h3>
+            <h2>Готовая инфраструктура МосРозаОпт</h2>
             <div class="assets-grid">
-                <div class="asset-card"><div class="asset-icon">📦</div><div><div class="asset-title">Склад 1 000 м²</div><div class="asset-desc">Уфа. Готов под дарк-стор.</div></div></div>
-                <div class="asset-card"><div class="asset-icon">🏪</div><div><div class="asset-title">12 точек</div><div class="asset-desc">Полигон для тестов.</div></div></div>
-                <div class="asset-card"><div class="asset-icon">✈️</div><div><div class="asset-title">Прямые поставки</div><div class="asset-desc">Себестоимость ниже рынка.</div></div></div>
-                <div class="asset-card"><div class="asset-icon">🌐</div><div><div class="asset-title">Интернет-магазин</div><div class="asset-desc">Экспертиза в онлайне.</div></div></div>
+                <div class="asset-card">
+                    <div class="asset-icon">📦</div>
+                    <div>
+                        <div class="asset-title">Склад 1 000 м²</div>
+                        <div class="asset-desc">Уфа. Готов под производство.</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-icon">🌹</div>
+                    <div>
+                        <div class="asset-title">Широкий ассортимент</div>
+                        <div class="asset-desc">Цветы в наличии. Прямые поставки.</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-icon">👩‍🎨</div>
+                    <div>
+                        <div class="asset-title">Штат флористов</div>
+                        <div class="asset-desc">Способны переварить любой объём.</div>
+                    </div>
+                </div>
+                <div class="asset-card">
+                    <div class="asset-icon">🏪</div>
+                    <div>
+                        <div class="asset-title">12 точек</div>
+                        <div class="asset-desc">Полигон для тестов.</div>
+                    </div>
+                </div>
             </div>
-            <p class="assets-conclusion">Мы не стартуем с нуля.</p>
+            <p class="assets-conclusion">Мы не стартуем с нуля. Производственная база готова.</p>
         </div>
     </section>
 
-    <section class="slide slide-protection" id="slide-17">
+    <!-- 17: Protection -->
+    <section class="slide" id="slide-17" style="background: var(--white);">
         <div class="slide-content">
-            <h2>Патенты + Скорость = Защита</h2>
-            <div class="protection-blocks">
-                <div class="protection-block"><div class="protection-icon">🔒</div><div class="protection-title">IP</div><ul class="protection-list"><li>Патент на коробку</li><li>Ноу-хау Aqua-pack</li><li>Товарный знак</li></ul></div>
-                <div class="protection-block"><div class="protection-icon">⚙️</div><div class="protection-title">Барьеры</div><ul class="protection-list"><li>Дарк-стор + IT</li><li>Высокий порог</li><li>Связи с плантациями</li></ul></div>
-                <div class="protection-block"><div class="protection-icon">🚀</div><div class="protection-title">Скорость</div><ul class="protection-list"><li>Пока копируют — мы в 10 городах</li><li>Сетевой эффект</li><li>First mover</li></ul></div>
+            <h2 style="text-align: center;">Патенты + Скорость = Защита</h2>
+            <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; flex-wrap: wrap;">
+                <div style="background: var(--off-white); padding: 2rem; border-radius: 12px; text-align: center; max-width: 280px;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔒</div>
+                    <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 1rem;">IP</div>
+                    <ul style="list-style: none; font-size: 0.9rem; opacity: 0.8;">
+                        <li>• Патент на коробку</li>
+                        <li>• Ноу-хау Aqua-pack</li>
+                        <li>• Товарный знак</li>
+                    </ul>
+                </div>
+                <div style="background: var(--off-white); padding: 2rem; border-radius: 12px; text-align: center; max-width: 280px;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⚙️</div>
+                    <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 1rem;">Барьеры</div>
+                    <ul style="list-style: none; font-size: 0.9rem; opacity: 0.8;">
+                        <li>• Дарк-стор + IT</li>
+                        <li>• Высокий порог входа</li>
+                        <li>• Связи с плантациями</li>
+                    </ul>
+                </div>
+                <div style="background: var(--off-white); padding: 2rem; border-radius: 12px; text-align: center; max-width: 280px;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
+                    <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 1rem;">Скорость</div>
+                    <ul style="list-style: none; font-size: 0.9rem; opacity: 0.8;">
+                        <li>• Пока копируют — мы в 10 городах</li>
+                        <li>• Сетевой эффект</li>
+                        <li>• First mover</li>
+                    </ul>
+                </div>
             </div>
-            <div class="protection-main">Скорость масштабирования — лучший патент.</div>
+            <p style="text-align: center; margin-top: 3rem; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--coral); font-weight: 600;">
+                Скорость масштабирования — лучший патент.
+            </p>
         </div>
     </section>
 
-    <section class="slide slide-team" id="slide-18">
+    <!-- 18: Why Now (MOVED BEFORE TEAM) -->
+    <section class="slide" id="slide-18" style="background: var(--deep-green); color: white;">
+        <div class="slide-content" style="text-align: center;">
+            <h3 style="color: var(--gold);">Почему сейчас?</h3>
+            <h2 style="color: white; font-size: 3rem;">Окно возможностей</h2>
+            <div style="display: flex; justify-content: center; gap: 3rem; margin-top: 3rem; flex-wrap: wrap;">
+                <div style="max-width: 250px; text-align: center;">
+                    <div style="font-size: 3rem;">📉</div>
+                    <div style="font-size: 1.2rem; font-weight: 600; margin: 1rem 0;">Рынок падает</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">-70% магазинов. Время консолидации.</div>
+                </div>
+                <div style="max-width: 250px; text-align: center;">
+                    <div style="font-size: 3rem;">📱</div>
+                    <div style="font-size: 1.2rem; font-weight: 600; margin: 1rem 0;">Блогеры на пике</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Микро-инфлюенсеры конвертят лучше рекламы</div>
+                </div>
+                <div style="max-width: 250px; text-align: center;">
+                    <div style="font-size: 3rem;">🚀</div>
+                    <div style="font-size: 1.2rem; font-weight: 600; margin: 1rem 0;">First mover</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Пока нет конкурентов с гибридной моделью</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 19: Team (MOVED AFTER WHY NOW) -->
+    <section class="slide slide-team" id="slide-19">
         <div class="floral-corner bottom-left"></div>
         <div class="slide-content">
             <h3>Команда</h3>
             <h2>Люди, которые это сделают</h2>
             <div class="team-grid">
-                <div class="team-card featured"><div class="team-avatar">👨‍💼</div><div class="team-name">Семён Сарапулов</div><div class="team-role">CEO</div><div class="team-bio">15 лет масштабирования федеральных франшиз</div><div class="team-achievement">Со-основатель Перспектива 24 и Zoltor<br>→ Проданы ГК Самолёт<br>→ Pre-IPO 2025: 21,4 млрд ₽</div></div>
-                <div class="team-card"><div class="team-avatar">👫</div><div class="team-name">Лиля и Альберт</div><div class="team-role">Основатели МосРозаОпт</div><div class="team-bio">Склад, 12 точек, прямые поставки</div></div>
-                <div class="team-card"><div class="team-avatar">👥</div><div class="team-name">Кирилл и Олеся</div><div class="team-role">Партнёры</div><div class="team-bio">Франчайзи, Магнитогорск</div></div>
+                <div class="team-card featured">
+                    <div class="team-avatar">
+                        <img src="semen.jpg" alt="Семён Сарапулов">
+                    </div>
+                    <div class="team-name">Семён Сарапулов</div>
+                    <div class="team-role">CEO</div>
+                    <div class="team-bio">15 лет масштабирования федеральных франшиз</div>
+                    <div class="team-achievement">
+                        Со-основатель Перспектива 24 и Zoltor<br>
+                        → Проданы ГК Самолёт<br>
+                        → Pre-IPO 2025: 21,4 млрд ₽
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="lilya_albert.jpg" alt="Лиля и Альберт">
+                    </div>
+                    <div class="team-name">Лиля и Альберт</div>
+                    <div class="team-role">Основатели МосРозаОпт</div>
+                    <div class="team-bio">Склад 1000 м², 12 точек, прямые поставки с плантаций</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <img src="kirill_olesya.jpg" alt="Кирилл и Олеся Егуповы">
+                    </div>
+                    <div class="team-name">Кирилл и Олеся Егуповы</div>
+                    <div class="team-role">Партнёры, Магнитогорск</div>
+                    <div class="team-bio">
+                        <strong>Олеся:</strong> Основатель бренда «Для_тебя», 8 лет в цветочном бизнесе<br>
+                        <strong>Кирилл:</strong> 11 лет в маркетинге, производстве, строительстве. Депутат, экс-глава администрации города.
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="slide slide-investment" id="slide-19">
-        <div class="floral-corner top-right"></div>
-        <div class="slide-content">
-            <h3>Запрос</h3>
-            <div class="investment-total"><div class="amount">100 млн ₽</div></div>
-            <div class="tranches">
-                <div class="tranche first"><div class="tranche-num">Транш 1</div><div class="tranche-amount">10 млн</div><div class="tranche-purpose">MVP Уфа</div><div class="tranche-desc">Коробки, бот, тесты</div></div>
-                <div class="tranche"><div class="tranche-num">Транш 2</div><div class="tranche-amount">30 млн</div><div class="tranche-purpose">Москва</div><div class="tranche-desc">Хаб #1, оборудование</div></div>
-                <div class="tranche"><div class="tranche-num">Транш 3</div><div class="tranche-amount">30 млн</div><div class="tranche-purpose">СПБ</div><div class="tranche-desc">Хаб #2, масштабирование</div></div>
-                <div class="tranche"><div class="tranche-num">Транш 4</div><div class="tranche-amount">30 млн</div><div class="tranche-purpose">Поволжье</div><div class="tranche-desc">Хаб #3, федеральный охват</div></div>
-            </div>
-            <p class="investment-note">Финансирование по мере достижения KPI</p>
-        </div>
-    </section>
-
+    <!-- 20: Final -->
     <section class="slide slide-final" id="slide-20">
         <div class="floral-corner top-right"></div>
         <div class="floral-corner bottom-left"></div>
         <div class="slide-content">
-            <p class="final-statement">Мы переосмысливаем то,<br>как люди покупают цветы<br>и как работает этот бизнес.</p>
+            <p class="final-statement">
+                Производство × Франчайзинг × Платформа
+            </p>
+            <p class="final-subtitle">Три двигателя роста в одной модели</p>
             <div class="final-logo">FLOW TO GO</div>
-            <div class="final-tagline">Цветы с собой. Бизнес под ключ.</div>
+            <div class="final-tagline">Гибридная модель цветочного бизнеса</div>
             <div class="contact-info">
                 <div class="contact-name">Семён Сарапулов</div>
                 <div class="contact-details">
-                    <div class="contact-phone">📞 +7 (965) 659-71-39</div>
-                    <div class="contact-tg">✈️ <a href="https://t.me/frguru" target="_blank">@frguru</a></div>
+                    <div>📞 +7 (965) 659-71-39</div>
+                    <div>✈️ <a href="https://t.me/frguru">@frguru</a></div>
                 </div>
             </div>
         </div>
